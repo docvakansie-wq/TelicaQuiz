@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telica Quiz Hub</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        margin: 0;
+        text-align: center;
+        color: #880e4f;
+    }
+
+    header {
+        background-color: #ffc1e3;
+        padding: 20px;
+    }
+
+    .container {
+        margin-top: 40px;
+    }
+
+    .quiz-card {
+        background: #ffe4ec;
+        margin: 20px auto;
+        padding: 20px;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(255,105,180,0.3);
+    }
+
+    button {
+        margin: 10px;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        background-color: #ff69b4;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #ff1493;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .quiz-box {
+        background: #ffc1e3;
+        padding: 20px;
+        margin: 40px auto;
+        width: 320px;
+        border-radius: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Welcome Telica</h1>
+</header>
+
+<!-- HOME PAGE -->
+<div id="home" class="container">
+    <div class="quiz-card">
+        <h3>How Much do u know about F1?</h3>
+        <button onclick="startQuiz('f1')">Start Quiz</button>
+    </div>
+
+    <div class="quiz-card">
+        <h3>How much do you know about Alaric?</h3>
+        <button onclick="startQuiz('alaric')">Start Quiz</button>
+    </div>
+</div>
+
+<!-- QUIZ AREA -->
+<div id="quiz-section" class="hidden">
+    <div class="quiz-box">
+        <h2 id="quiz-title"></h2>
+        <p id="question"></p>
+        <div id="answers"></div>
+        <p id="result"></p>
+        <button onclick="goHome()">Back to Home</button>
+    </div>
+</div>
+
+<script>
+let currentQuiz = [];
+let currentQuestion = 0;
+let score = 0;
+
+// F1 Quiz Questions
+const f1Quiz = [
+    {
+        question: "Who is the best driver of all time?",
+        answers: ["Lewis Hamilton", "Max Verstappen", "Michael Schumacher"],
+        correct: "Lewis Hamilton"
+    },
+    {
+        question: "Who is the best driver currently on the grid?",
+        answers: ["Charles Leclerc", "Lewis Hamilton", "Lando Norris"],
+        correct: "Lewis Hamilton"
+    },
+    {
+        question: "Who won the 1998 WDC?",
+        answers: ["Lewis Hamilton", "Michael Schumacher", "Alaric Venter"],
+        correct: "Lewis Hamilton"
+    }
+];
+
+// Alaric Quiz Questions
+const alaricQuiz = [
+    {
+        question: "Who is better at bowling?",
+        answers: ["Telica", "Alaric", "None of the above"],
+        correct: "Alaric"
+    },
+    {
+        question: "What does he love to do?",
+        answers: ["Ragebait Telica", "Hengel", "Jog"],
+        correct: "Ragebait Telica"
+    },
+    {
+        question: "Who does he miss right now?",
+        answers: ["Telica", "Telica", "Telica"],
+        correct: "Telica"
+    },
+    
+       
+    
+];
+
+function startQuiz(type) {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("quiz-section").classList.remove("hidden");
+
+    currentQuestion = 0;
+    score = 0;
+
+    if (type === "f1") {
+        currentQuiz = f1Quiz;
+        document.getElementById("quiz-title").innerText = "F1 Quiz";
+    } else {
+        currentQuiz = alaricQuiz;
+        document.getElementById("quiz-title").innerText = "Alaric Quiz";
+    }
+
+    loadQuestion();
+}
+
+function loadQuestion() {
+    const q = currentQuiz[currentQuestion];
+    document.getElementById("question").innerText = q.question;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach(answer => {
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = () => checkAnswer(answer);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(answer) {
+    const correct = currentQuiz[currentQuestion].correct;
+
+    if (answer === correct) {
+        score++;
+        document.getElementById("result").innerText = "Correct!";
+    } else {
+        document.getElementById("result").innerText = "Wrong!";
+    }
+
+    currentQuestion++;
+
+    setTimeout(() => {
+        document.getElementById("result").innerText = "";
+
+        if (currentQuestion < currentQuiz.length) {
+            loadQuestion();
+        } else {
+            document.getElementById("question").innerText = 
+                "Quiz Finished! Your score: " + score + "/" + currentQuiz.length;
+            document.getElementById("answers").innerHTML = "";
+        }
+    }, 1000);
+}
+
+function goHome() {
+    document.getElementById("quiz-section").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
